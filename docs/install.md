@@ -21,7 +21,7 @@ no account, and no API key for the skill itself.
 
 ## Prerequisites
 
-- Your coding agent (Claude Code, Codex, Cursor, Gemini CLI, or any
+- Your coding agent (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, or any
   agent that supports the Agent Skills standard), with its own account
   already set up.
 - Python 3, for the check and install scripts only. On Windows, if
@@ -39,7 +39,7 @@ python3 scripts/check_skill.py
 python3 scripts/install.py --agent claude --target /path/to/your/flutter/project
 ```
 
-Swap `claude` for `codex`, `cursor`, or `gemini`. `--target` is your
+Swap `claude` for `codex`, `cursor`, `gemini`, or `opencode`. `--target` is your
 existing Flutter project's root folder. Expect `RESULT: PASS` from the
 check, then `Installed 8 file(s) to .../premium-flutter-design` from
 the installer. Then start a **fresh agent session** in your project —
@@ -137,7 +137,7 @@ python3 scripts/install.py --agent claude --target /path/to/project --dry-run
 python3 scripts/install.py --agent claude --target /path/to/project --force
 ```
 
-`--agent` is one of `claude`, `codex`, `cursor`, `gemini`. The script
+`--agent` is one of `claude`, `codex`, `cursor`, `gemini`, `opencode`. The script
 is Python standard library only, copies files locally, and makes no
 network calls. For personal scope, `--target` may be given as the home
 directory to install under (default: your real home directory).
@@ -243,6 +243,29 @@ the file. Workspace skills only load when the folder is trusted.
 
 Source: [Creating Agent Skills](https://geminicli.com/docs/cli/creating-skills/)
 (Gemini CLI docs, checked 24 Dec 2026).
+
+### OpenCode
+
+Documented locations: project `.opencode/skills/` (searched from the
+working directory up to the project root), global
+`~/.config/opencode/skills/`. OpenCode also reads the
+Claude-compatible `.claude/skills/` and agent-compatible
+`.agents/skills/` folders, so an install for those agents works as-is.
+
+1. Install:
+   ```bash
+   python3 scripts/install.py --agent opencode --target /path/to/project
+   # or: --scope personal  ->  ~/.config/opencode/skills/premium-flutter-design/
+   ```
+   By hand: copy `SKILL.md` and `skill/` into
+   `.opencode/skills/premium-flutter-design/` in your project (or
+   `~/.config/opencode/skills/premium-flutter-design/` for all projects).
+2. Mention `@premium-flutter-design` in your prompt to load it
+   yourself, or ask for a Flutter screen and let OpenCode match the
+   description.
+
+Source: [Agent Skills](https://www.opencode.asia/skills/) (OpenCode
+docs, checked 24 Dec 2026).
 
 ### Generic / other agents
 

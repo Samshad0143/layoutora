@@ -21,7 +21,7 @@ All of them. Layoutora is built on the open
 [Agent Skills standard](https://agentskills.io/specification): one
 standard `SKILL.md`, progressive-disclosure reference files, and an
 installer (`scripts/install.py`) that places the skill in each agent's
-documented skills location — Claude Code, Codex, Cursor, Gemini CLI,
+documented skills location — Claude Code, Codex, Cursor, Gemini CLI, OpenCode,
 and any other agent that supports the standard. Per-agent paths and
 invocation styles are in [install.md](install.md), taken from each
 vendor's official documentation.

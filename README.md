@@ -40,7 +40,7 @@ then code, then a QA report.
 ```
 
 **Works with all coding agents** — Claude Code, Codex, Cursor, Gemini
-CLI, and any agent that supports the open Agent Skills standard. One
+CLI, OpenCode, and any agent that supports the open Agent Skills standard. One
 standard `SKILL.md`, progressive-disclosure reference files, and an
 installer that places the skill in each agent's documented location.
 Per-agent steps and troubleshooting: [docs/install.md](docs/install.md).

@@ -17,6 +17,7 @@ Install locations below follow each vendor's official documentation
   codex   <target>/.agents/skills/<name>/   ~/.agents/skills/<name>/
   cursor  <target>/.cursor/skills/<name>/   ~/.cursor/skills/<name>/
   gemini  <target>/.gemini/skills/<name>/   ~/.gemini/skills/<name>/
+  opencode <target>/.opencode/skills/<name>/ ~/.config/opencode/skills/<name>/
 
 Usage:
   python3 scripts/install.py --agent claude --target /path/to/project
@@ -46,6 +47,12 @@ SKILLS_ROOT = {
     "codex": Path(".agents") / "skills",
     "cursor": Path(".cursor") / "skills",
     "gemini": Path(".gemini") / "skills",
+    "opencode": Path(".opencode") / "skills",
+}
+
+# Personal-scope roots that differ from the project-scope layout.
+PERSONAL_SKILLS_ROOT = {
+    "opencode": Path(".config") / "opencode" / "skills",
 }
 
 # How a user invokes the skill once installed, per vendor docs.
@@ -59,6 +66,8 @@ INVOCATION = {
     "gemini": "ask for a Flutter screen; Gemini CLI matches the "
               "description and asks your consent to activate the skill "
               "(verify discovery with /skills list)",
+    "opencode": "mention @{name} in your prompt, or ask for a Flutter "
+                "screen and let OpenCode match the description",
 }
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -141,7 +150,10 @@ def main() -> int:
     else:
         base = Path.cwd()
     base = base.resolve()
-    dest = base / SKILLS_ROOT[args.agent] / name
+    root = SKILLS_ROOT[args.agent]
+    if args.scope == "personal":
+        root = PERSONAL_SKILLS_ROOT.get(args.agent, root)
+    dest = base / root / name
 
     # Safety: never install over the source tree itself, or into a
     # destination whose removal (--force) would delete the source.
