@@ -6,9 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project aims to follow semantic versioning once it reaches a
 public release.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-27
 
-First version, prepared locally and not yet published.
+First public release. Private alpha completed 24–27 Dec 2026: external-agent testing (OpenCode, Gemini) rated the workflow 4/5 and would-use-in-real-project.
 
 ### Added
 

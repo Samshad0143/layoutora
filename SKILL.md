@@ -178,3 +178,11 @@ A missing section reads as a skipped checkpoint.
 6. Screenshot it, or say you could not. Never fake the check.
 7. Restraint over decoration. If removing an element changes nothing,
    remove it.
+8. Every screen gets the same premium standard — detail, settings and
+   checkout screens included. A polished home screen with plain inner
+   screens is a failed run: same tokens, same hierarchy, real actions
+   (add, edit, confirm) visible on every screen, no dead empty space.
+9. Device truths are design inputs: safe areas (notch, gesture bar),
+   soft-keyboard behaviour on every input, and platform font rendering.
+   Golden tests cannot prove these — check on a device/emulator when
+   available, and list what remains unverified in the report.
