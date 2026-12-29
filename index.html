@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layoutora — Premium Flutter design skill for coding agents</title>
+<meta name="description" content="Layoutora is an open-source design skill that helps coding agents build premium, responsive Flutter screens — brief first, exact tokens, then a screenshot QA loop before calling it done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8; --ink:#14161A; --muted:#5C6470; --line:#E7E5E0;
+    --card:#FFFFFF; --accent:#6D4BD8; --accent-dark:#5738B8;
+    --accent-soft:#F1EDFC; --radius:16px;
+    --shadow:0 1px 2px rgba(20,22,26,.04),0 12px 32px -16px rgba(20,22,26,.12);
+    --shadow-lg:0 2px 4px rgba(20,22,26,.04),0 24px 48px -20px rgba(20,22,26,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,248,.86);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:28px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px;letter-spacing:-.01em;min-height:44px}
+  .brand svg{flex:none}
+  nav.main{display:flex;gap:26px;margin-left:auto}
+  nav.main a{font-size:14px;color:var(--muted);font-weight:500;display:flex;align-items:center;min-height:44px;transition:color .15s}
+  nav.main a:hover{color:var(--ink)}
+  .header-cta{display:flex;align-items:center;gap:18px;margin-left:auto}
+  nav.main + .header-cta{margin-left:0}
+  .gh-link{font-size:14px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:7px;min-height:44px;transition:color .15s}
+  .gh-link:hover{color:var(--ink)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-size:14.5px;font-weight:600;border-radius:10px;min-height:44px;
+    padding:0 20px;transition:background .15s,border-color .15s,transform .15s;
+    white-space:nowrap;cursor:pointer;border:1px solid transparent;font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#D8D4CC}
+  .btn-sm{min-height:38px;padding:0 16px;font-size:14px;border-radius:9px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:88px 0 72px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 82% 8%,rgba(109,75,216,.10),transparent 65%),
+      radial-gradient(480px 340px at 6% 90%,rgba(109,75,216,.05),transparent 65%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-dark);background:var(--accent-soft);
+    border:1px solid #E2D9F8;border-radius:999px;padding:6px 13px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{
+    font-size:clamp(34px,5vw,52px);font-weight:650;letter-spacing:-.03em;
+    line-height:1.08;margin:24px 0 20px;
+  }
+  h1 .accent{color:var(--accent)}
+  .sub{font-size:17px;line-height:1.65;color:var(--muted);max-width:520px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .cta-row .btn{min-height:48px;padding:0 24px;font-size:15px;border-radius:11px}
+  .hero-facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:13.5px;color:var(--muted)}
+  .hero-facts span{display:inline-flex;align-items:center;gap:7px}
+  .hero-facts svg{color:var(--accent);flex:none}
+  .hero-media{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px;box-shadow:var(--shadow-lg);
+  }
+  .hero-media img{border-radius:12px;width:100%}
+  .hero-media figcaption{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--muted);padding:14px 4px 2px;
+  }
+  .hero-media figcaption strong{color:var(--ink);font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:14px}
+  h2{font-size:clamp(26px,3.4vw,34px);font-weight:650;letter-spacing:-.025em;line-height:1.15}
+  .sec-head p{color:var(--muted);margin-top:14px;font-size:15.5px}
+
+  /* proof */
+  .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .proof-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .proof-card img{border-radius:10px;width:100%}
+  .proof-card h3{font-size:15px;font-weight:600;margin:16px 4px 4px}
+  .proof-card p{font-size:13.5px;color:var(--muted);margin:0 4px 4px;line-height:1.55}
+  .method-note{
+    margin-top:28px;font-size:13.5px;color:var(--muted);line-height:1.65;
+    border-left:2px solid var(--accent);padding:2px 0 2px 16px;max-width:760px;
+  }
+  .method-note a{color:var(--accent-dark);font-weight:600}
+  .method-note a:hover{text-decoration:underline}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .step-num{
+    width:32px;height:32px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent-dark);font-size:14px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .step h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+  .step p{font-size:14.5px;color:var(--muted);line-height:1.65}
+  .step code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;background:#F3F1EC;border-radius:5px;padding:1px 6px;color:var(--ink)}
+
+  /* checks */
+  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .check{padding:6px 2px}
+  .check-icon{
+    width:38px;height:38px;border-radius:11px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--accent-dark);
+  }
+  .check h3{font-size:15.5px;font-weight:600;margin-bottom:6px}
+  .check p{font-size:14.5px;color:var(--muted);line-height:1.65}
+
+  /* examples */
+  .examples{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+  .example{text-align:center}
+  .example .phone{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:8px;box-shadow:var(--shadow);
+  }
+  .example img{border-radius:12px;width:100%}
+  .example figcaption{font-size:13px;font-weight:500;color:var(--muted);margin-top:12px}
+
+  /* agents */
+  .agents{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .agent-chip{
+    font-size:14px;font-weight:550;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:9px 18px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .agents-note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+
+  /* install */
+  .install-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .install-grid>*{min-width:0}
+  .install-copy p{color:var(--muted);font-size:15.5px;margin-top:14px}
+  .install-copy ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .install-copy li{display:flex;gap:10px;font-size:14.5px;color:var(--muted);align-items:flex-start}
+  .install-copy li svg{color:var(--accent);flex:none;margin-top:4px}
+  .install-copy li strong{color:var(--ink);font-weight:600}
+  .code-card{background:#17191F;border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden}
+  .code-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .code-head span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9AA3B2}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:7px;font-family:inherit;
+    font-size:13px;font-weight:600;color:#E8EAF0;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);border-radius:8px;
+    min-height:36px;padding:0 14px;cursor:pointer;transition:background .15s;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.15)}
+  .code-scroll{overflow-x:auto}
+  pre{
+    font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+    font-size:13px;line-height:1.75;color:#E8EAF0;padding:20px;
+    min-width:max-content;
+  }
+  pre .c{color:#8B93A5}
+  pre .p{color:#B9A5F2}
+  .code-card + .code-card{margin-top:20px}
+  .install-note{font-size:13.5px;color:var(--muted);margin-top:18px;line-height:1.65}
+  .install-note a{color:var(--accent-dark);font-weight:600}
+  .install-note a:hover{text-decoration:underline}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;padding:20px 4px;min-height:44px;
+    font-size:15.5px;font-weight:600;letter-spacing:-.005em;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none;color:var(--muted);transition:transform .2s}
+  details[open ] summary .plus{transform:rotate(45deg)}
+  details p{color:var(--muted);font-size:14.5px;line-height:1.7;padding:0 4px 22px;max-width:680px}
+
+  /* final cta + footer */
+  .final{padding:88px 0;text-align:center}
+  .final h2{max-width:560px;margin:0 auto}
+  .final p{color:var(--muted);margin:16px auto 32px;max-width:480px;font-size:15.5px}
+  footer{border-top:1px solid var(--line);padding:36px 0 44px}
+  .footer-in{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .footer-in .brand{font-size:15px}
+  .footer-links{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+  .footer-links a{font-size:13.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;min-height:44px}
+  .footer-links a:hover{color:var(--ink)}
+  .footer-note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* motion */
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-copy{animation:rise .6s ease-out both}
+  .hero-media{animation:rise .6s ease-out .12s both}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-copy,.hero-media{animation:none}
+    *{transition:none!important}
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-media{max-width:440px;margin:0 auto;width:100%}
+    .proof-grid,.steps,.checks{grid-template-columns:1fr 1fr}
+    .install-grid{grid-template-columns:1fr;gap:36px}
+    .examples{grid-template-columns:repeat(5,150px);overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .example{scroll-snap-align:start}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    nav.main{display:none}
+    nav.main + .header-cta{margin-left:auto}
+    .gh-link span{display:none}
+    .header-in{gap:16px}
+    .hero{padding:52px 0 56px}
+    .sub{font-size:16px}
+    .cta-row .btn{flex:1}
+    section{padding:60px 0}
+    .proof-grid,.steps,.checks{grid-template-columns:1fr}
+    .proof-card{max-width:360px;margin:0 auto;width:100%}
+    .final{padding:64px 0}
+    .footer-links{margin-left:0}
+    pre{font-size:12.5px;padding:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#" aria-label="Layoutora home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="1" y="7" width="17" height="17" rx="4" fill="#6D4BD8"/>
+        <rect x="8" y="1" width="17" height="17" rx="4" fill="#14161A" fill-opacity=".88"/>
+        <rect x="12.5" y="5.5" width="8" height="2.4" rx="1.2" fill="#FAFAF8"/>
+        <rect x="12.5" y="10" width="5.5" height="2.4" rx="1.2" fill="#FAFAF8" fill-opacity=".55"/>
+      </svg>
+      Layoutora
+    </a>
+    <nav class="main" aria-label="Page sections">
+      <a href="#proof">Proof</a>
+      <a href="#how">How it works</a>
+      <a href="#examples">Examples</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-cta">
+      <a class="gh-link" href="https://github.com/Samshad0143/layoutora">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="#install">Install</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>Open-source skill · MIT</span>
+        <h1>Premium Flutter screens, <span class="accent">checked before they&rsquo;re called done.</span></h1>
+        <p class="sub">Layoutora is a design skill for coding agents. Install it, ask for a Flutter screen, and the agent writes a design brief first, builds with exact tokens, then screenshots and fixes its own work — instead of shipping another basic Material template.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Samshad0143/layoutora">View on GitHub</a>
+          <a class="btn btn-ghost" href="#install">Install in 2 minutes</a>
+        </div>
+        <div class="hero-facts">
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No API key</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No backend or account</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works with your agent</span>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="gallery/before-after/wellness_before-after.png" alt="Wellness app home screen before and after Layoutora: generic layout on the left, refined editorial layout on the right" width="810" height="928">
+        <figcaption><span><strong>Same prompt, both sides.</strong></span><span>Left: no skill · Right: with Layoutora</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- proof -->
+  <section class="alt" id="proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Before / after proof</p>
+        <h2>Same prompt. One difference: the skill.</h2>
+        <p>Three controlled comparisons — wellness, finance, and food. The agent on the right read Layoutora first and ran one screenshot-QA repair iteration.</p>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <img src="gallery/before-after/wellness_before-after.png" alt="Wellness screen comparison: plain default layout without the skill versus a calm editorial layout with progress hero using Layoutora" loading="lazy" width="810" height="928">
+          <h3>Wellness home</h3>
+          <p>Today&rsquo;s plan, progress, and upcoming sessions — with hierarchy instead of a stack of default cards.</p>
+        </article>
+        <article class="proof-card">
+          <img src="gallery/before-after/finance_before-after.png" alt="Finance dashboard comparison: generic dashboard without the skill versus a restrained balance-first dashboard using Layoutora" loading="lazy" width="810" height="928">
+          <h3>Finance dashboard</h3>
+          <p>The closest pair of the three — and the baseline still failed a framework assertion at both test sizes.</p>
+        </article>
+        <article class="proof-card">
+          <img src="gallery/before-after/food_before-after.png" alt="Food detail screen comparison: basic layout without the skill versus a refined dish detail with sticky total and action using Layoutora" loading="lazy" width="810" height="928">
+          <h3>Food detail</h3>
+          <p>Price, quantity, and total stay visible. The baseline call-to-action clipped at large text; the skill version held.</p>
+        </article>
+      </div>
+      <p class="method-note">Method, disclosed honestly: identical prompt text, a fresh agent session for every screen, rendered at 390×844 and also checked at 360×740 with 1.3× text scaling. All three categories are shown — no cherry-picking. Full prompts and limitations are in the <a href="https://github.com/Samshad0143/layoutora/blob/main/gallery/README.md">gallery notes</a>.</p>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2>A process, not a prettier prompt.</h2>
+        <p>Coding agents write working Flutter, but the screens look generic — and the agent says &ldquo;done&rdquo; without ever looking. Layoutora fixes the process.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">1</div>
+          <h3>Install the skill</h3>
+          <p>One installer places the skill in your agent&rsquo;s documented location — Claude Code, Codex, Cursor, Gemini CLI, OpenCode, or any agent on the open Agent Skills standard.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <h3>Brief before code</h3>
+          <p>The agent writes a design brief first: one job, one primary action, one visual direction, hierarchy, states, responsive risks. Then it builds from exact tokens and layout recipes — no brief, no code.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <h3>Screenshot QA loop</h3>
+          <p>It renders at <code>390×844</code> and <code>360×740</code> with 1.3× text, lists the flaws it sees, fixes them, and renders again. You get the screen plus a QA report — sizes checked, flaws fixed, honest limitations.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- what it checks -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">What the skill covers</p>
+        <h2>Taste as decisions, not adjectives.</h2>
+        <p>Reference files the agent loads as needed — principles, tokens, recipes, motion, responsive rules, and the anti-patterns that make generated UI look generated.</p>
+      </div>
+      <div class="checks">
+        <div class="check">
+          <div class="check-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h9M3 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Hierarchy first</h3>
+          <p>One job per screen, one primary action, type and spacing that tell the eye where to go.</p>
+        </div>
+        <div class="check">
+          <div class="check-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="3" width="6" height="6" rx="3" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="11" width="6" height="6" rx="3" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Exact design tokens</h3>
+          <p>Spacing, type, colour, radius, and motion values with copy-paste Dart theme code.</p>
+        </div>
+        <div class="check">
+          <div class="check-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 8h15" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Six layout recipes</h3>
+          <p>Screen anatomies with their states and anti-patterns, so structure is chosen, not improvised.</p>
+        </div>
+        <div class="check">
+          <div class="check-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v3M10 14v3M3 10h3M14 10h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Real states</h3>
+          <p>Empty, loading, and error states designed in — not bolted on after the happy path.</p>
+        </div>
+        <div class="check">
+          <div class="check-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 14.8h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Responsive &amp; accessible</h3>
+          <p>48dp tap targets, small-phone and large-text checks, overflow caught before you see it.</p>
+        </div>
+        <div class="check">
+          <div class="check-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Visual self-check</h3>
+          <p>The agent renders, inspects, and repairs its own screen. That loop is the actual product.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- examples -->
+  <section id="examples">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Runnable examples</p>
+        <h2>Eight original screens you can copy.</h2>
+        <p>One self-contained Dart file each, MIT licensed — no agent needed to run them. A few of them:</p>
+      </div>
+      <div class="examples">
+        <figure class="example">
+          <div class="phone"><img src="gallery/screenshots/travel_example_390.png" alt="Travel booking example screen built with Layoutora, hero image with content sheet and date selection" width="390" height="844"></div>
+          <figcaption>Travel booking</figcaption>
+        </figure>
+        <figure class="example">
+          <div class="phone"><img src="gallery/screenshots/food_delivery_example_390.png" alt="Food delivery home example screen built with Layoutora, search, categories and curated kitchens" width="390" height="844"></div>
+          <figcaption>Food delivery</figcaption>
+        </figure>
+        <figure class="example">
+          <div class="phone"><img src="gallery/screenshots/ride_booking_example_390.png" alt="Ride booking example screen built with Layoutora, drawn map with upfront fares" width="390" height="844"></div>
+          <figcaption>Ride booking</figcaption>
+        </figure>
+        <figure class="example">
+          <div class="phone"><img src="gallery/screenshots/bike_taxi_example_390.png" alt="Bike taxi example screen built with Layoutora, bike, auto and cab selection with upfront fare" width="390" height="844"></div>
+          <figcaption>Bike taxi</figcaption>
+        </figure>
+        <figure class="example">
+          <div class="phone"><img src="gallery/screenshots/profile_example_390.png" alt="Profile and settings example screen built with Layoutora, identity header with grouped rows and toggles" width="390" height="844"></div>
+          <figcaption>Profile &amp; settings</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- agents -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">Supported agents</p>
+        <h2>One skill. Every agent you use.</h2>
+        <p>Built on the open Agent Skills standard — one <em>SKILL.md</em>, progressive-disclosure references, and an installer for each agent&rsquo;s documented location.</p>
+      </div>
+      <div class="agents">
+        <span class="agent-chip">Claude Code</span>
+        <span class="agent-chip">Codex</span>
+        <span class="agent-chip">Cursor</span>
+        <span class="agent-chip">Gemini CLI</span>
+        <span class="agent-chip">OpenCode</span>
+        <span class="agent-chip">Any Agent Skills agent</span>
+      </div>
+      <p class="agents-note">You can also read the recipes directly and use them without an agent.</p>
+    </div>
+  </section>
+
+  <!-- install -->
+  <section id="install">
+    <div class="wrap install-grid">
+      <div class="install-copy">
+        <p class="kicker">Install</p>
+        <h2>Running in under two minutes.</h2>
+        <p>No API key, no backend, no account. You need Python 3 for the installer — or copy the files manually — and your coding agent. Flutter is only needed to run the examples.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Swap <strong>claude</strong> for <strong>codex</strong>, <strong>cursor</strong>, or <strong>gemini</strong> to match your agent.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Expect <strong>RESULT: PASS</strong>, then confirmation that 8 files were installed.</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12 13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>For every project instead of one, use <strong>--scope personal</strong> and drop <strong>--target</strong>.</span></li>
+        </ul>
+        <p class="install-note">Per-agent steps and troubleshooting: <a href="https://github.com/Samshad0143/layoutora/blob/main/docs/install.md">install guide</a>. More prompts: <a href="https://github.com/Samshad0143/layoutora/blob/main/docs/usage.md">usage guide</a>.</p>
+      </div>
+      <div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Terminal</span>
+            <button class="copy-btn" type="button" data-copy="install-code" aria-live="polite">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M11 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="code-scroll">
+<pre id="install-code"><span class="c"># 1. Get the files and check them</span>
+git clone https://github.com/Samshad0143/layoutora.git
+cd layoutora
+python3 scripts/check_skill.py
+
+<span class="c"># 2. Install into your Flutter project</span>
+python3 scripts/install.py --agent claude \
+  --target /path/to/your/flutter/project</pre>
+          </div>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Your first prompt</span>
+            <button class="copy-btn" type="button" data-copy="prompt-code" aria-live="polite">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M11 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="code-scroll">
+<pre id="prompt-code">Use the premium-flutter-design skill to build a
+premium Flutter finance dashboard screen. Show the
+account balance, a spending overview, and recent
+transactions, with a clear primary action. Design
+brief first, then code, then a QA report.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">Honest answers</p>
+        <h2>Limitations, stated plainly.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does this replace a designer?<svg class="plus" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+          <p>No. Layoutora raises the floor: a better first draft, fewer design iterations, and a visual self-check. It does not do brand strategy, user research, or product thinking. For a flagship product, hire or consult a designer.</p>
+        </details>
+        <details>
+          <summary>Is it just a prompt?<svg class="plus" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+          <p>It is made of text, and it is worth being precise about that: a structured set of Markdown instruction files your agent loads and follows, plus runnable examples and a local check script. There is no hidden model, backend, or service. If you read the files, you have seen the whole product.</p>
+        </details>
+        <details>
+          <summary>Will my agent follow it perfectly?<svg class="plus" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+          <p>Agents follow instructions unevenly. The screenshot QA loop reduces that risk; it does not remove it. Example heroes are drawn illustrations, not photography — swap in real images at fixed aspect ratios for production.</p>
+        </details>
+        <details>
+          <summary>Why Flutter only?<svg class="plus" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+          <p>Depth beats breadth. The recipes, examples, and QA checks are built around Flutter&rsquo;s widget model, layout system, and text scaling. A version covering every framework at once would give generic advice that fits none of them well.</p>
+        </details>
+        <details>
+          <summary>Does it collect data or need an account?<svg class="plus" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+          <p>No. The skill is local Markdown files — no backend, no telemetry, no account, no API key. The check script runs locally and makes no network calls; the installer only copies files on your own machine.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- final cta -->
+  <div class="final">
+    <div class="wrap">
+      <h2>Your next Flutter screen can look designed.</h2>
+      <p>Install the skill, ask your agent for a screen, and read the QA report it hands back.</p>
+      <div class="cta-row" style="justify-content:center;margin-top:0">
+        <a class="btn btn-primary" href="https://github.com/Samshad0143/layoutora">View on GitHub</a>
+        <a class="btn btn-ghost" href="#install">Install Layoutora</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-in">
+      <a class="brand" href="#" aria-label="Layoutora home">
+        <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="7" width="17" height="17" rx="4" fill="#6D4BD8"/>
+          <rect x="8" y="1" width="17" height="17" rx="4" fill="#14161A" fill-opacity=".88"/>
+          <rect x="12.5" y="5.5" width="8" height="2.4" rx="1.2" fill="#FAFAF8"/>
+          <rect x="12.5" y="10" width="5.5" height="2.4" rx="1.2" fill="#FAFAF8" fill-opacity=".55"/>
+        </svg>
+        Layoutora
+      </a>
+      <div class="footer-links">
+        <a href="https://github.com/Samshad0143/layoutora">GitHub</a>
+        <a href="https://github.com/Samshad0143/layoutora/blob/main/docs/install.md">Install guide</a>
+        <a href="https://github.com/Samshad0143/layoutora/blob/main/docs/usage.md">Usage</a>
+        <a href="https://github.com/Samshad0143/layoutora/blob/main/gallery/README.md">Gallery method</a>
+        <a href="LICENSE">MIT licence</a>
+      </div>
+    </div>
+    <p class="footer-note">Open source under the MIT licence. Built by Sam.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if (!el) return;
+      var text = el.innerText.trim();
+      var label = btn.querySelector(".copy-label");
+      function done() {
+        label.textContent = "Copied";
+        setTimeout(function () { label.textContent = "Copy"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { label.textContent = "Select & copy"; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+</script>
+</body>
+</html>
